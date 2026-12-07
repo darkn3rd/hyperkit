@@ -39,7 +39,7 @@
 
 #define	CPUID_VM_HIGH		0x40000000
 
-static const char bhyve_id[12] = "bhyve bhyve ";
+static const char bhyve_id[12] __attribute__((nonstring)) = "bhyve bhyve ";
 
 static volatile u_long bhyve_xcpuids;
 

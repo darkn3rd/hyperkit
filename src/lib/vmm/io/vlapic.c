@@ -390,7 +390,7 @@ vlapic_lvt_write_handler(struct vlapic *vlapic, uint32_t offset)
 	case APIC_OFFSET_LINT0_LVT:
 	case APIC_OFFSET_LINT1_LVT:
 		mask |= APIC_LVT_TM | APIC_LVT_RIRR | APIC_LVT_IIPP;
-		/* FALLTHROUGH */
+		__attribute__((fallthrough));
 	default:
 		mask |= APIC_LVT_DM;
 		break;

@@ -519,6 +519,7 @@ fwctl_outl(uint32_t val)
 	case REQ:
 		if (fwctl_request(val))
 			be_state = RESP;
+		break;
 	case RESP:
 		break;
 	}

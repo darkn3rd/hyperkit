@@ -103,7 +103,7 @@ mevent_pipe_read(int fd, UNUSED enum ev_type type, UNUSED void *param)
 static void
 mevent_notify(void)
 {
-	char c;
+	char c = 0;
 
 	/*
 	 * If calling from outside the i/o thread, write a byte on the

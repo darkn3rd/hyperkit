@@ -765,7 +765,7 @@ err:
 
 static void kick_rx(struct pci_vtsock_softc *sc, const char *why)
 {
-	char dummy;
+	char dummy = 0;
 	ssize_t nr;
 	sc->rx_kick_pending = false;
 	nr = write(sc->rx_kick_fd, &dummy, 1);
@@ -775,7 +775,7 @@ static void kick_rx(struct pci_vtsock_softc *sc, const char *why)
 
 static void kick_tx(struct pci_vtsock_softc *sc, const char *why)
 {
-	char dummy;
+	char dummy = 0;
 	ssize_t nr;
 	nr = write(sc->tx_kick_fd, &dummy, 1);
 	assert(nr == 1);

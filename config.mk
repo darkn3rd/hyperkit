@@ -47,7 +47,26 @@ CFLAGS_WARN := \
   -Wno-unknown-warning-option \
   -Wno-unused-macros \
   -Wno-switch-enum \
-  -Wno-poison-system-directories
+  -Wno-poison-system-directories \
+  \
+  -Wno-reserved-identifier \
+  -Wno-implicit-void-ptr-cast \
+  -Wno-extra-semi-stmt \
+  -Wno-switch-default \
+  -Wno-pre-c11-compat \
+  -Wno-declaration-after-statement \
+  -Wno-unused-but-set-variable \
+  -Wno-jump-misses-init \
+  -Wno-strict-prototypes \
+  -Wno-deprecated-non-prototype \
+  -Wno-unsafe-buffer-usage \
+  -Wno-incompatible-function-pointer-types-strict \
+  -Wno-cast-function-type-strict \
+  -Wno-c++-keyword \
+  -Wno-c++-unterminated-string-initialization \
+  -Wno-format-signedness \
+  -Wno-format-pedantic \
+  -Wno-sign-conversion
 
 CFLAGS_DIAG := \
   -fmessage-length=152 \

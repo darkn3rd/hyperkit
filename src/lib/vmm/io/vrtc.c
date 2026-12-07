@@ -1031,7 +1031,7 @@ vrtc_data_handler(struct vm *vm, int vcpuid, bool in, UNUSED int port,
 			 * High order bit of 'seconds' is readonly.
 			 */
 			*val &= 0x7f;
-			/* FALLTHRU */
+			__attribute__((fallthrough));
 		default:
 			VCPU_CTR2(vm, vcpuid, "RTC offset %#x set to %#x",
 			    offset, *val);
