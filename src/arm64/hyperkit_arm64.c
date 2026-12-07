@@ -555,7 +555,15 @@ vcpu_thread(void *arg)
 	snprintf(name, sizeof(name), "vcpu%d", v->id);
 	pthread_setname_np(name);
 
-	/* A vCPU belongs to the thread that creates it. */
+	/*
+	 * A vCPU belongs to the thread that creates it. The GIC hands out
+	 * redistributor frames in creation order, so create them in ID order
+	 * to keep frame n with vCPU n as the device tree describes.
+	 */
+	pthread_mutex_lock(&vm_lock);
+	while (vcpus_created != v->id)
+		pthread_cond_wait(&vm_cond, &vm_lock);
+	pthread_mutex_unlock(&vm_lock);
 	check(hv_vcpu_create(&v->hv, &v->exit, NULL), "hv_vcpu_create");
 	check(hv_vcpu_set_sys_reg(v->hv, HV_SYS_REG_MPIDR_EL1, (uint64_t)v->id),
 	    "hv_vcpu_set_sys_reg(MPIDR_EL1)");

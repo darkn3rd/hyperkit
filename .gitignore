@@ -8,3 +8,4 @@ _build
 /test/disk.dmg
 /test/disk.qcow2
 Info.plist
+/test/arm64/
