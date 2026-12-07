@@ -497,7 +497,8 @@ vcpu_run(struct vcpu *v)
 		vtimer_sync(v);
 		check(hv_vcpu_run(v->hv), "hv_vcpu_run");
 
-		switch (v->exit->reason) {
+		/* An integer, so unknown future reasons reach default. */
+		switch ((uint32_t)v->exit->reason) {
 		case HV_EXIT_REASON_EXCEPTION:
 			esr = v->exit->exception.syndrome;
 			switch (ESR_EC(esr)) {
@@ -536,6 +537,7 @@ vcpu_run(struct vcpu *v)
 			break;
 		case HV_EXIT_REASON_CANCELED:
 			break;
+		case HV_EXIT_REASON_UNKNOWN:
 		default:
 			fatal("vCPU %d: unexpected exit reason %u", v->id,
 			    (unsigned)v->exit->reason);

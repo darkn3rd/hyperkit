@@ -53,7 +53,6 @@
 #define UARTDMACR	0x048
 
 #define FR_RXFE		(1u << 4)
-#define FR_TXFF		(1u << 5)
 #define FR_RXFF		(1u << 6)
 #define FR_TXFE		(1u << 7)
 
