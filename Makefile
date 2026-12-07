@@ -78,7 +78,21 @@ FIRMWARE_LIB_SRC := \
 
 HYPERKIT_SRC := src/hyperkit.c
 
+# The arm64 port has its own VMM, boot path and devices; the x86 sources
+# above are only built for ARCH=x86_64.
+ARM64_SRC := \
+	src/lib/vmm/arm64/vmm_arm64.c \
+	src/lib/arm64/boot.c \
+	src/lib/arm64/fdt.c \
+	src/lib/arm64/pl011.c \
+	src/arm64/hyperkit_arm64.c
+
+ifeq ($(ARCH),arm64)
+HAVE_OCAML_QCOW := NO
+LDLIBS += -lz
+else
 HAVE_OCAML_QCOW := $(shell if ocamlfind query qcow prometheus-app uri logs logs.fmt mirage-unix >/dev/null 2>/dev/null ; then echo YES ; else echo NO; fi)
+endif
 
 ifeq ($(HAVE_OCAML_QCOW),YES)
 CFLAGS += -DHAVE_OCAML=1 -DHAVE_OCAML_QCOW=1 -DHAVE_OCAML=1
@@ -131,12 +145,16 @@ OCAML_LDLIBS := -L $(OCAML_WHERE) \
 build/hyperkit.o: CFLAGS += -I$(OCAML_WHERE)
 endif
 
+ifeq ($(ARCH),arm64)
+SRC := $(ARM64_SRC)
+else
 SRC := \
 	$(VMM_LIB_SRC) \
 	$(HYPERKIT_LIB_SRC) \
 	$(FIRMWARE_LIB_SRC) \
 	$(OCAML_C_SRC) \
 	$(HYPERKIT_SRC)
+endif
 
 OBJ := $(SRC:src/%.c=build/%.o) $(OCAML_SRC:src/%.ml=build/%.o)
 DEP := $(OBJ:%.o=%.d)

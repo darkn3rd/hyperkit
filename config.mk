@@ -6,6 +6,15 @@
 # [XHYVE_CONFIG_STATS]  VMM event profiler                                    #
 ###############################################################################
 
+# Target architecture: arm64 or x86_64. Defaults to the host.
+ARCH ?= $(shell uname -m)
+ifneq ($(ARCH),arm64)
+ifneq ($(ARCH),x86_64)
+$(error unsupported ARCH=$(ARCH), expected arm64 or x86_64)
+endif
+endif
+
+
 DEFINES := \
   -DXHYVE_CONFIG_ASSERT
 
@@ -66,7 +75,8 @@ CFLAGS_WARN := \
   -Wno-c++-unterminated-string-initialization \
   -Wno-format-signedness \
   -Wno-format-pedantic \
-  -Wno-sign-conversion
+  -Wno-sign-conversion \
+  -Wno-allocator-wrappers
 
 CFLAGS_DIAG := \
   -fmessage-length=152 \
@@ -78,7 +88,7 @@ CFLAGS_DBG := \
   -g
 
 CFLAGS := \
-  -arch x86_64 \
+  -arch $(ARCH) \
   -x c \
   -std=c11 \
   -fno-common \
@@ -97,7 +107,7 @@ LDFLAGS_DBG := \
   -Xlinker -object_path_lto
 
 LDFLAGS := \
-  -arch x86_64 \
+  -arch $(ARCH) \
   -framework Hypervisor \
   -framework vmnet \
   -Wl,-no_compact_unwind \
